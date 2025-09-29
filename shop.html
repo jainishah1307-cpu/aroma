@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature's Aroma | Shop Our Diffusers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --lavender: #E6E6FA;
+            --rose-pink: #FFC0CB;
+            --mint-green: #98FF98;
+            --dark-green: #2E8B57;
+            --soft-gray: #F5F5F5;
+            --text-dark: #333;
+            --text-light: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--soft-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--rose-pink);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--dark-green);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--dark-green);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+       
+        .page-hero {
+            height: 40vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(230, 230, 250, 0.8), rgba(255, 192, 203, 0.7)), 
+                        url('https://images.unsplash.com/photo-1533907650686-70576141c030?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            background-attachment: fixed; 
+            padding-top: 80px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s, transform 1s;
+        }
+
+        .page-hero.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-hero h1 {
+            font-size: 48px;
+            color: var(--dark-green);
+        }
+
+       
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dark-green);
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+    
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .product {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgb(244, 73, 73);
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark-green);
+        }
+
+        .product-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--dark-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid var(--dark-green);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--dark-green);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--dark-green);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--dark-green);
+            color: white;
+        }
+
+       
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+       
+        @media (max-width: 992px) {
+            .page-hero h1 {
+                font-size: 36px;
+            }
+            .products {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+
+            nav.active {
+                transform: translateY(0);
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            nav ul li a::after {
+                display: none;
+            }
+
+            .page-hero {
+                padding-top: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 28px;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-spa"></i> Nature's Aroma
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero animate">
+        <div class="container">
+            <h1>Our Exquisite Collection</h1>
+        </div>
+    </section>
+
+    <section class="section" id="shop-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Discover Your Perfect Scent</h2>
+                <p>Choose from our selection of beautiful flower diffusers, each with its own unique character and fragrance profile, designed to elevate your space.</p>
+            </div>
+            <div class="products">
+                <div class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Rose Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Rose Elegance</h3>
+                        <p>A classic rose diffuser with a rich, romantic fragrance that fills any room with luxury and timeless charm.</p>
+                        <div class="product-price">5699/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1526397751294-331021109fbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Lavender Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lavender Dream</h3>
+                        <p>Experience the calming and soothing lavender fragrance, perfect for creating a tranquil atmosphere in bedrooms and relaxation spaces.</p>
+                        <div class="product-price">7890/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jasmine Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Jasmine Harmony</h3>
+                        <p>An exotic jasmine fragrance that brings a touch of the tropics and a sense of serene harmony to your home.</p>
+                        <div class="product-price">8699/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-image">
+                        <img src="data:image/jpeg;base64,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" alt="Lily Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lily Serenity</h3>
+                        <p>A delicate and fresh lily scent, ideal for a clean and uplifting ambiance in any living area.</p>
+                        <div class="product-price">13999/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-image">
+                        <img src="https://www.fragrenza.com/cdn/shop/articles/orchidee.jpg?v=1635211092" alt="Orchid Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Orchid Bloom</h3>
+                        <p>Embrace the subtle and sophisticated aroma of orchids, adding an elegant touch to your decor.</p>
+                        <div class="product-price">9999/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSllYwl5dNDvpLbJHPPinCOsGNCMkSQDuO-FQ&s" alt="Peony Diffuser">
+                    </div>
+                    <div class="product-info">
+                        <h3>Peony Blush</h3>
+                        <p>A sweet and vibrant peony fragrance that evokes the joy of spring and fresh garden blooms.</p>
+                        <div class="product-price">9899/-</div>
+                        <a href="#" class="btn btn-outline">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Nature's Aroma</h3>
+                    <p>Bringing the authentic fragrance of nature into your home with our innovative flower perfume diffusers.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nature's Aroma. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = nav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+       
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    window.location.href = targetId; 
+                }
+
+               
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        
+        const sections = document.querySelectorAll('.section, .page-hero'); 
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+       
+        window.addEventListener('load', () => {
+            document.querySelector('.page-hero').classList.add('animate'); 
+        });
+
+        
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
